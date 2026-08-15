@@ -25,17 +25,17 @@ df_clean = df.copy()
 df_clean["total_charges"] = pd.to_numeric(df_clean["total_charges"], errors="coerce")
 
 print("Missing values after converting TotalCharges:")
-print(df_clean["total_charges"].isna().sum()[df_clean["total_charges"].isna().sum() > 0])#df_clean.isna().sum() will give the sum of null values or missing values per column and [df_clean.isna().sum() > 0] will filter out only those columns which have missing values>0
+missing = df_clean["total_charges"].isna().sum()
 
-print(df_clean[df_clean["total_charges"].isna()])
+if missing > 0:
+    print(missing)
 
 df_clean["total_charges"] = df_clean["total_charges"].fillna(0)
 
 print("Remaining missing values:", df_clean["total_charges"].isna().sum())
 
+
 #now doig the exploratory data analysis(EDA)
-
-
 
 #The first goal is to understand the overall churn rate and how churn differs across customer groups.
 churn_count = df_clean["churn_label"].value_counts()#coutning the number of customers who have churned and those who have not churned
