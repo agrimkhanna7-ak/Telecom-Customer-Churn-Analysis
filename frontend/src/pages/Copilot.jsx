@@ -131,7 +131,7 @@ function Copilot() {
     // GENERATE AI RETENTION STRATEGY
     // =====================================================
 
-    const generateStrategy = async () => {
+    const generateStrategy = async () => {/*he async keyword is used because inside this function you will make an API request using await.*/ 
 
         // Make sure both datasets are available
         if (!customer || !shapData) {

@@ -213,7 +213,7 @@ function Customers() {
 
                         <tbody>
 
-                            {filteredCustomers.map((customer) => (
+                            {filteredCustomers.map((customer) => (/*to create one table row for every filtered customer*/ 
 
                                 <tr key={customer.customerid}>
 
